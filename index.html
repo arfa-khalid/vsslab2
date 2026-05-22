@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Input Form</title>
+</head>
+<body>
+
+    <h2>User Input Form</h2>
+
+    <form id="dataForm">
+        <input type="text" id="name" placeholder="Enter Name" required>
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="response"></p>
+
+    <script>
+        document.getElementById("dataForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById("name").value;
+
+            const res = await fetch("/save", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ name })
+            });
+
+            const data = await res.text();
+
+            document.getElementById("response").innerText = data;
+        });
+    </script>
+
+</body>
+</html>

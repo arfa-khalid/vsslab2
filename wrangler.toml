@@ -1,0 +1,8 @@
+name = "input-data-app"
+main = "worker.js"
+compatibility_date = "2026-05-22"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "user_input_db"
+database_id = "39324d26-e705-45fc-b69f-9437f913dd0f"
